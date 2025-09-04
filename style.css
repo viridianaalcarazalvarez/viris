@@ -1,0 +1,230 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Strawberry container */
+.strawberry {
+    position: relative;
+    width: 200px;
+    height: 250px;
+    margin: 50px;
+}
+
+/* Strawberry body */
+.strawberry-body {
+    width: 150px;
+    height: 200px;
+    background: linear-gradient(145deg, #ff6b6b, #ff5252);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: relative;
+    box-shadow: 
+        inset -10px -10px 20px rgba(0,0,0,0.2),
+        0 10px 30px rgba(0,0,0,0.3);
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Strawberry leaves */
+.leaves {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.leaf {
+    position: absolute;
+    width: 30px;
+    height: 40px;
+    background: linear-gradient(45deg, #4caf50, #66bb6a);
+    border-radius: 0 100% 0 100%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.leaf-1 {
+    transform: rotate(-30deg);
+    top: 0;
+    left: 0;
+}
+
+.leaf-2 {
+    transform: rotate(30deg);
+    top: 0;
+    right: 0;
+}
+
+.leaf-3 {
+    transform: rotate(-60deg);
+    top: 10px;
+    left: -10px;
+}
+
+.leaf-4 {
+    transform: rotate(60deg);
+    top: 10px;
+    right: -10px;
+}
+
+/* Cool glasses */
+.glasses {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    width: 120px;
+    height: 60px;
+}
+
+.lens {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    border: 4px solid #2c3e50;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #87ceeb, #b0e0e6);
+    box-shadow: 
+        0 0 20px rgba(135, 206, 235, 0.6),
+        inset 0 0 10px rgba(255, 255, 255, 0.3);
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.left-lens {
+    left: 0;
+}
+
+.right-lens {
+    right: 0;
+}
+
+.bridge {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 4px;
+    background: #2c3e50;
+    border-radius: 2px;
+}
+
+.arm {
+    position: absolute;
+    top: 15px;
+    width: 30px;
+    height: 4px;
+    background: #2c3e50;
+    border-radius: 2px;
+}
+
+.left-arm {
+    left: -30px;
+    transform: rotate(-10deg);
+}
+
+.right-arm {
+    right: -30px;
+    transform: rotate(10deg);
+}
+
+/* Sparkle animation for glasses */
+@keyframes sparkle {
+    0%, 100% { 
+        box-shadow: 
+            0 0 20px rgba(135, 206, 235, 0.6),
+            inset 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+    50% { 
+        box-shadow: 
+            0 0 30px rgba(135, 206, 235, 0.9),
+            inset 0 0 15px rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* Strawberry seeds */
+.seeds {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    z-index: 1;
+}
+
+.seed {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #ffeb3b;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.seed:nth-child(1) { top: 20px; left: 30px; }
+.seed:nth-child(2) { top: 40px; left: 60px; }
+.seed:nth-child(3) { top: 60px; left: 25px; }
+.seed:nth-child(4) { top: 80px; left: 55px; }
+.seed:nth-child(5) { top: 30px; left: 80px; }
+.seed:nth-child(6) { top: 50px; left: 100px; }
+.seed:nth-child(7) { top: 70px; left: 75px; }
+.seed:nth-child(8) { top: 90px; left: 45px; }
+
+/* Add some hover effects */
+.strawberry:hover .strawberry-body {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.strawberry:hover .glasses {
+    animation: cool-shake 0.5s ease-in-out;
+}
+
+@keyframes cool-shake {
+    0%, 100% { transform: translateX(-50%) rotate(0deg); }
+    25% { transform: translateX(-50%) rotate(-2deg); }
+    75% { transform: translateX(-50%) rotate(2deg); }
+}
+
+/* Add a title */
+.container::before {
+    content: "🍓 Cool Strawberry 🕶️";
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2em;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    animation: title-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes title-glow {
+    from { text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+    to { text-shadow: 2px 2px 20px rgba(255,255,255,0.8); }
+}
